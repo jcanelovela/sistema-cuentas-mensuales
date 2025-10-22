@@ -11,25 +11,22 @@
 </head>
 <body>
     <div id="root"></div>
-    
-    <script type="text/babel">
+<script type="text/babel">
         const { useState, useEffect } = React;
 
-        // Componente de iconos simplificados
-        const Icons = {
-            Plus: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>,
-            Trash2: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>,
-            Edit2: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>,
-            Lock: () => <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>,
-            LogOut: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>,
-            Printer: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>,
-            UserPlus: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>,
-            Users: () => <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>,
-            X: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>,
-            DollarSign: () => <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>,
-            Calendar: () => <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>,
-            TrendingDown: () => <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" /></svg>
-        };
+        // Iconos
+        const Plus = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>;
+        const Trash2 = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>;
+        const Edit2 = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>;
+        const Lock = () => <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>;
+        const LogOut = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>;
+        const Printer = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>;
+        const UserPlus = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>;
+        const Users = () => <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>;
+        const X = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>;
+        const DollarSign = () => <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
+        const Calendar = () => <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>;
+        const TrendingDown = () => <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" /></svg>;
 
         function SistemaCuentas() {
             const [autenticado, setAutenticado] = useState(false);
@@ -46,113 +43,47 @@
             const [nuevaPersona, setNuevaPersona] = useState('');
             const [mostrarAgregarPersona, setMostrarAgregarPersona] = useState(false);
             const [nuevaCuenta, setNuevaCuenta] = useState({
-                banco: '',
-                nombre: '',
-                descripcion: '',
-                dueno: '',
-                moneda: 'PEN',
-                montoTotal: '',
-                cuotasTotales: '',
-                cuotasPagadas: 0,
-                tasaInteres: '',
-                montoCuota: ''
+                banco: '', nombre: '', descripcion: '', dueno: '', moneda: 'PEN',
+                montoTotal: '', cuotasTotales: '', cuotasPagadas: 0, tasaInteres: '', montoCuota: ''
             });
 
             const bancos = ['Banco de Crédito', 'Scotiabank', 'Interbank'];
+            const usuariosAutorizados = { 'jesus': 'canelo2025', 'karold': 'lima2025', 'cesar': 'zavala2025' };
 
-            const usuariosAutorizados = {
-                'jesus': 'canelo2025',
-                'karold': 'lima2025',
-                'cesar': 'zavala2025'
-            };
-
-            useEffect(() => {
-                verificarSesion();
-                if (autenticado) {
-                    cargarCuentas();
-                    cargarPersonas();
-                    obtenerTipoCambio();
-                }
-            }, [autenticado]);
+            useEffect(() => { verificarSesion(); }, []);
+            useEffect(() => { if (autenticado) { cargarCuentas(); cargarPersonas(); obtenerTipoCambio(); } }, [autenticado]);
 
             const verificarSesion = () => {
                 try {
                     const sesion = sessionStorage.getItem('sesion-sistema-cuentas');
-                    if (sesion) {
-                        const datos = JSON.parse(sesion);
-                        setAutenticado(true);
-                        setUsuarioActual(datos.usuario);
-                    }
-                } catch (error) {
-                    console.log('No hay sesión activa');
-                }
+                    if (sesion) { const datos = JSON.parse(sesion); setAutenticado(true); setUsuarioActual(datos.usuario); }
+                } catch (error) { console.log('No hay sesión activa'); }
             };
 
             const iniciarSesion = (e) => {
                 e.preventDefault();
-                
                 if (usuariosAutorizados[usuario.toLowerCase()] === contrasena) {
-                    setAutenticado(true);
-                    setUsuarioActual(usuario.toLowerCase());
-                    setIntentoFallido(false);
-                    
-                    sessionStorage.setItem('sesion-sistema-cuentas', JSON.stringify({
-                        usuario: usuario.toLowerCase(),
-                        timestamp: new Date().getTime()
-                    }));
-                    
-                    setUsuario('');
-                    setContrasena('');
-                } else {
-                    setIntentoFallido(true);
-                    setTimeout(() => setIntentoFallido(false), 3000);
-                }
+                    setAutenticado(true); setUsuarioActual(usuario.toLowerCase()); setIntentoFallido(false);
+                    sessionStorage.setItem('sesion-sistema-cuentas', JSON.stringify({ usuario: usuario.toLowerCase(), timestamp: new Date().getTime() }));
+                    setUsuario(''); setContrasena('');
+                } else { setIntentoFallido(true); setTimeout(() => setIntentoFallido(false), 3000); }
             };
 
-            const cerrarSesion = () => {
-                setAutenticado(false);
-                setUsuarioActual('');
-                sessionStorage.removeItem('sesion-sistema-cuentas');
+            const cerrarSesion = () => { setAutenticado(false); setUsuarioActual(''); sessionStorage.removeItem('sesion-sistema-cuentas'); };
+            const cargarCuentas = () => { try { const resultado = localStorage.getItem('cuentas-mensuales'); if (resultado) setCuentas(JSON.parse(resultado)); } catch (error) { console.log('Primera vez'); } };
+            const guardarCuentas = (nuevasCuentas) => { try { localStorage.setItem('cuentas-mensuales', JSON.stringify(nuevasCuentas)); setCuentas(nuevasCuentas); } catch (error) { console.error('Error:', error); } };
+            const cargarPersonas = () => { try { const resultado = localStorage.getItem('personas-sistema'); if (resultado) setPersonas(JSON.parse(resultado)); } catch (error) { console.log('Personas por defecto'); } };
+            const guardarPersonas = (nuevasPersonas) => { try { localStorage.setItem('personas-sistema', JSON.stringify(nuevasPersonas)); setPersonas(nuevasPersonas); } catch (error) { console.error('Error:', error); } };
+
+            const agregarPersona = () => {
+                if (!nuevaPersona.trim()) { alert('Ingresa un nombre'); return; }
+                if (personas.includes(nuevaPersona.trim())) { alert('Persona ya existe'); return; }
+                guardarPersonas([...personas, nuevaPersona.trim()]); setNuevaPersona(''); setMostrarAgregarPersona(false);
             };
 
-            const cargarCuentas = () => {
-                try {
-                    const resultado = localStorage.getItem('cuentas-mensuales');
-                    if (resultado) {
-                        setCuentas(JSON.parse(resultado));
-                    }
-                } catch (error) {
-                    console.log('Primera vez usando el sistema');
-                }
-            };
-
-            const guardarCuentas = (nuevasCuentas) => {
-                try {
-                    localStorage.setItem('cuentas-mensuales', JSON.stringify(nuevasCuentas));
-                    setCuentas(nuevasCuentas);
-                } catch (error) {
-                    console.error('Error al guardar:', error);
-                }
-            };
-
-            const cargarPersonas = () => {
-                try {
-                    const resultado = localStorage.getItem('personas-sistema');
-                    if (resultado) {
-                        setPersonas(JSON.parse(resultado));
-                    }
-                } catch (error) {
-                    console.log('Usando personas por defecto');
-                }
-            };
-
-            const guardarPersonas = (nuevasPersonas) => {
-                try {
-                    localStorage.setItem('personas-sistema', JSON.stringify(nuevasPersonas));
-                    setPersonas(nuevasPersonas);
-                } catch (error) {
-                    console.error('Error al guardar personas:', error);
-                }
+            const eliminarPersona = (persona) => {
+                if (cuentas.some(c => c.dueno === persona)) { alert('Persona tiene cuentas asignadas'); return; }
+                if (confirm(`¿Eliminar a ${persona}?`)) guardarPersonas(personas.filter(p => p !== persona));
             };
 
             const obtenerTipoCambio = async () => {
@@ -160,211 +91,108 @@
                     setCargandoTC(true);
                     const response = await fetch('https://api.apis.net.pe/v1/tipo-cambio-sunat');
                     const data = await response.json();
-                    
-                    setTipoCambio({
-                        compra: data.compra || 3.75,
-                        venta: data.venta || 3.78,
-                        fecha: data.fecha || new Date().toLocaleDateString('es-PE')
-                    });
-                } catch (error) {
-                    console.error('Error al obtener tipo de cambio:', error);
-                    setTipoCambio({
-                        compra: 3.75,
-                        venta: 3.78,
-                        fecha: new Date().toLocaleDateString('es-PE')
-                    });
-                } finally {
-                    setCargandoTC(false);
-                }
+                    setTipoCambio({ compra: data.compra || 3.75, venta: data.venta || 3.78, fecha: data.fecha || new Date().toLocaleDateString('es-PE') });
+                } catch (error) { setTipoCambio({ compra: 3.75, venta: 3.78, fecha: new Date().toLocaleDateString('es-PE') }); }
+                finally { setCargandoTC(false); }
             };
 
-            const convertirMoneda = (monto, moneda) => {
-                if (moneda === 'USD') {
-                    return monto * tipoCambio.venta;
-                }
-                return monto;
-            };
-
-            const formatearMoneda = (monto, moneda) => {
-                if (moneda === 'USD') {
-                    return `$${monto.toFixed(2)}`;
-                }
-                return `S/. ${monto.toFixed(2)}`;
-            };
-
+            const convertirMoneda = (monto, moneda) => moneda === 'USD' ? monto * tipoCambio.venta : monto;
+            const formatearMoneda = (monto, moneda) => moneda === 'USD' ? `$${monto.toFixed(2)}` : `S/. ${monto.toFixed(2)}`;
             const calcularMontoCuota = () => {
                 const monto = parseFloat(nuevaCuenta.montoTotal) || 0;
                 const cuotas = parseInt(nuevaCuenta.cuotasTotales) || 1;
                 const tasa = parseFloat(nuevaCuenta.tasaInteres) || 0;
-                
-                const interesMensual = (monto * tasa / 100) / 12;
-                const montoCuota = (monto / cuotas) + interesMensual;
-                
-                return montoCuota.toFixed(2);
+                return ((monto / cuotas) + ((monto * tasa / 100) / 12)).toFixed(2);
             };
 
             const agregarCuenta = () => {
                 if (!nuevaCuenta.banco || !nuevaCuenta.nombre || !nuevaCuenta.dueno || !nuevaCuenta.montoTotal || !nuevaCuenta.cuotasTotales) {
-                    alert('Por favor completa los campos obligatorios');
-                    return;
+                    alert('Completa los campos obligatorios'); return;
                 }
-
                 const montoCuota = calcularMontoCuota();
                 const cuenta = {
-                    id: editandoId || Date.now(),
-                    ...nuevaCuenta,
-                    moneda: nuevaCuenta.moneda || 'PEN',
-                    montoCuota: parseFloat(montoCuota),
-                    montoTotal: parseFloat(nuevaCuenta.montoTotal),
-                    cuotasTotales: parseInt(nuevaCuenta.cuotasTotales),
-                    cuotasPagadas: parseInt(nuevaCuenta.cuotasPagadas) || 0,
+                    id: editandoId || Date.now(), ...nuevaCuenta, moneda: nuevaCuenta.moneda || 'PEN',
+                    montoCuota: parseFloat(montoCuota), montoTotal: parseFloat(nuevaCuenta.montoTotal),
+                    cuotasTotales: parseInt(nuevaCuenta.cuotasTotales), cuotasPagadas: parseInt(nuevaCuenta.cuotasPagadas) || 0,
                     tasaInteres: parseFloat(nuevaCuenta.tasaInteres) || 0,
                     tipoCambioRegistro: nuevaCuenta.moneda === 'USD' ? tipoCambio.venta : null,
                     fechaCreacion: editandoId ? cuentas.find(c => c.id === editandoId)?.fechaCreacion : new Date().toISOString()
                 };
-
-                let nuevasCuentas;
-                if (editandoId) {
-                    nuevasCuentas = cuentas.map(c => c.id === editandoId ? cuenta : c);
-                } else {
-                    nuevasCuentas = [...cuentas, cuenta];
-                }
-                
-                guardarCuentas(nuevasCuentas);
-                
-                setNuevaCuenta({
-                    banco: '',
-                    nombre: '',
-                    descripcion: '',
-                    dueno: '',
-                    moneda: 'PEN',
-                    montoTotal: '',
-                    cuotasTotales: '',
-                    cuotasPagadas: 0,
-                    tasaInteres: '',
-                    montoCuota: ''
-                });
-                setEditandoId(null);
-                setMostrarFormulario(false);
-            };
-
-            const calcularRestante = (cuenta) => {
-                const cuotasPendientes = cuenta.cuotasTotales - cuenta.cuotasPagadas;
-                return (cuotasPendientes * cuenta.montoCuota).toFixed(2);
-            };
-
-            const calcularTotalDeuda = () => {
-                return cuentas.reduce((total, cuenta) => {
-                    const restante = parseFloat(calcularRestante(cuenta));
-                    const restantePEN = convertirMoneda(restante, cuenta.moneda || 'PEN');
-                    return total + restantePEN;
-                }, 0).toFixed(2);
-            };
-
-            const calcularPagoMensual = () => {
-                return cuentas.reduce((total, cuenta) => {
-                    if (cuenta.cuotasPagadas < cuenta.cuotasTotales) {
-                        const cuotaPEN = convertirMoneda(cuenta.montoCuota, cuenta.moneda || 'PEN');
-                        return total + cuotaPEN;
-                    }
-                    return total;
-                }, 0).toFixed(2);
-            };
-
-            const registrarPago = (id) => {
-                const nuevasCuentas = cuentas.map(cuenta => {
-                    if (cuenta.id === id && cuenta.cuotasPagadas < cuenta.cuotasTotales) {
-                        return { ...cuenta, cuotasPagadas: cuenta.cuotasPagadas + 1 };
-                    }
-                    return cuenta;
-                });
-                guardarCuentas(nuevasCuentas);
-            };
-
-            const eliminarCuenta = (id) => {
-                if (confirm('¿Estás seguro de eliminar esta cuenta?')) {
-                    const nuevasCuentas = cuentas.filter(cuenta => cuenta.id !== id);
-                    guardarCuentas(nuevasCuentas);
-                }
+                guardarCuentas(editandoId ? cuentas.map(c => c.id === editandoId ? cuenta : c) : [...cuentas, cuenta]);
+                setNuevaCuenta({ banco: '', nombre: '', descripcion: '', dueno: '', moneda: 'PEN', montoTotal: '', cuotasTotales: '', cuotasPagadas: 0, tasaInteres: '', montoCuota: '' });
+                setEditandoId(null); setMostrarFormulario(false);
             };
 
             const editarCuenta = (cuenta) => {
-                setNuevaCuenta({
-                    banco: cuenta.banco,
-                    nombre: cuenta.nombre,
-                    descripcion: cuenta.descripcion || '',
-                    dueno: cuenta.dueno || '',
-                    moneda: cuenta.moneda || 'PEN',
-                    montoTotal: cuenta.montoTotal.toString(),
-                    cuotasTotales: cuenta.cuotasTotales.toString(),
-                    cuotasPagadas: cuenta.cuotasPagadas,
-                    tasaInteres: cuenta.tasaInteres.toString(),
-                    montoCuota: cuenta.montoCuota.toString()
+                setNuevaCuenta({ banco: cuenta.banco, nombre: cuenta.nombre, descripcion: cuenta.descripcion || '', dueno: cuenta.dueno || '', moneda: cuenta.moneda || 'PEN', montoTotal: cuenta.montoTotal.toString(), cuotasTotales: cuenta.cuotasTotales.toString(), cuotasPagadas: cuenta.cuotasPagadas, tasaInteres: cuenta.tasaInteres.toString(), montoCuota: cuenta.montoCuota.toString() });
+                setEditandoId(cuenta.id); setMostrarFormulario(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const cancelarEdicion = () => { setNuevaCuenta({ banco: '', nombre: '', descripcion: '', dueno: '', moneda: 'PEN', montoTotal: '', cuotasTotales: '', cuotasPagadas: 0, tasaInteres: '', montoCuota: '' }); setEditandoId(null); setMostrarFormulario(false); };
+            const registrarPago = (id) => guardarCuentas(cuentas.map(cuenta => cuenta.id === id && cuenta.cuotasPagadas < cuenta.cuotasTotales ? { ...cuenta, cuotasPagadas: cuenta.cuotasPagadas + 1 } : cuenta));
+            const eliminarCuenta = (id) => { if (confirm('¿Eliminar cuenta?')) guardarCuentas(cuentas.filter(cuenta => cuenta.id !== id)); };
+            const calcularRestante = (cuenta) => ((cuenta.cuotasTotales - cuenta.cuotasPagadas) * cuenta.montoCuota).toFixed(2);
+            const calcularTotalDeuda = () => cuentas.reduce((total, cuenta) => total + convertirMoneda(parseFloat(calcularRestante(cuenta)), cuenta.moneda || 'PEN'), 0).toFixed(2);
+            const calcularPagoMensual = () => cuentas.reduce((total, cuenta) => cuenta.cuotasPagadas < cuenta.cuotasTotales ? total + convertirMoneda(cuenta.montoCuota, cuenta.moneda || 'PEN') : total, 0).toFixed(2);
+
+            const calcularPorBanco = () => {
+                const resumen = {};
+                bancos.forEach(b => resumen[b] = { cuentasActivas: 0, pagoMensual: 0, deudaTotal: 0 });
+                cuentas.forEach(c => {
+                    if (resumen[c.banco]) {
+                        const restantePEN = convertirMoneda(parseFloat(calcularRestante(c)), c.moneda || 'PEN');
+                        resumen[c.banco].deudaTotal += restantePEN;
+                        if (c.cuotasPagadas < c.cuotasTotales) {
+                            resumen[c.banco].cuentasActivas += 1;
+                            resumen[c.banco].pagoMensual += convertirMoneda(c.montoCuota, c.moneda || 'PEN');
+                        }
+                    }
                 });
-                setEditandoId(cuenta.id);
-                setMostrarFormulario(true);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return resumen;
             };
 
-            const imprimirReporte = () => {
-                window.print();
+            const calcularPorPersona = () => {
+                const resumen = {};
+                personas.forEach(p => { resumen[p] = { cuentasActivas: 0, pagoMensual: 0, deudaTotal: 0, bancos: {} }; bancos.forEach(b => resumen[p].bancos[b] = { pagoMensual: 0, deudaTotal: 0 }); });
+                cuentas.forEach(c => {
+                    if (resumen[c.dueno]) {
+                        const restantePEN = convertirMoneda(parseFloat(calcularRestante(c)), c.moneda || 'PEN');
+                        resumen[c.dueno].deudaTotal += restantePEN;
+                        if (c.cuotasPagadas < c.cuotasTotales) {
+                            resumen[c.dueno].cuentasActivas += 1;
+                            const cuotaPEN = convertirMoneda(c.montoCuota, c.moneda || 'PEN');
+                            resumen[c.dueno].pagoMensual += cuotaPEN;
+                            if (resumen[c.dueno].bancos[c.banco]) { resumen[c.dueno].bancos[c.banco].pagoMensual += cuotaPEN; resumen[c.dueno].bancos[c.banco].deudaTotal += restantePEN; }
+                        } else if (resumen[c.dueno].bancos[c.banco]) { resumen[c.dueno].bancos[c.banco].deudaTotal += restantePEN; }
+                    }
+                });
+                return resumen;
             };
 
-            if (!autenticado) {
+            const imprimirReporte = () => window.print();
+if (!autenticado) {
                 return (
                     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
                         <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
                             <div className="text-center mb-8">
-                                <div className="bg-indigo-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <Icons.Lock />
-                                </div>
+                                <div className="bg-indigo-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"><Lock /></div>
                                 <h1 className="text-3xl font-bold text-gray-800 mb-2">Sistema de Cuentas</h1>
                                 <p className="text-gray-600">Control de Cuentas Mensuales</p>
                                 <p className="text-sm text-gray-400 mt-2">© Jesús Canelo</p>
                             </div>
-
                             <form onSubmit={iniciarSesion} className="space-y-4">
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-2">Usuario</label>
-                                    <input
-                                        type="text"
-                                        value={usuario}
-                                        onChange={(e) => setUsuario(e.target.value)}
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                                        placeholder="Ingresa tu usuario"
-                                        required
-                                    />
+                                    <input type="text" value={usuario} onChange={(e) => setUsuario(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Ingresa tu usuario" required />
                                 </div>
-
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
-                                    <input
-                                        type="password"
-                                        value={contrasena}
-                                        onChange={(e) => setContrasena(e.target.value)}
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                                        placeholder="Ingresa tu contraseña"
-                                        required
-                                    />
+                                    <input type="password" value={contrasena} onChange={(e) => setContrasena(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Ingresa tu contraseña" required />
                                 </div>
-
-                                {intentoFallido && (
-                                    <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-center">
-                                        <p className="text-red-700 text-sm font-medium">❌ Usuario o contraseña incorrectos</p>
-                                    </div>
-                                )}
-
-                                <button
-                                    type="submit"
-                                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition-colors shadow-md"
-                                >
-                                    Iniciar Sesión
-                                </button>
+                                {intentoFallido && <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-center"><p className="text-red-700 text-sm font-medium">❌ Usuario o contraseña incorrectos</p></div>}
+                                <button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition-colors shadow-md">Iniciar Sesión</button>
                             </form>
-
-                            <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-                                <p className="text-xs text-gray-600 text-center">🔒 Acceso restringido solo para usuarios autorizados</p>
-                            </div>
+                            <div className="mt-6 p-4 bg-gray-50 rounded-lg"><p className="text-xs text-gray-600 text-center">🔒 Acceso restringido solo para usuarios autorizados</p></div>
                         </div>
                     </div>
                 );
@@ -372,7 +200,8 @@
 
             return (
                 <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
-                    <div className="max-w-6xl mx-auto">
+                    <style>{`@media print { body * { visibility: hidden; } .print-area, .print-area * { visibility: visible; } .print-area { position: absolute; left: 0; top: 0; width: 100%; } .no-print { display: none !important; } .bg-gradient-to-br { background: white !important; } }`}</style>
+                    <div className="max-w-6xl mx-auto print-area">
                         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
                             <div className="flex justify-between items-start flex-wrap gap-4">
                                 <div>
@@ -381,107 +210,181 @@
                                     <p className="text-sm text-gray-400 mt-2">© Jesús Canelo</p>
                                 </div>
                                 <div className="flex gap-2 flex-wrap">
-                                    <div className="bg-green-50 px-4 py-2 rounded-lg border border-green-200">
+                                    <div className="no-print bg-green-50 px-4 py-2 rounded-lg border border-green-200">
                                         <p className="text-xs text-gray-600">Sesión activa:</p>
                                         <p className="text-sm font-semibold text-green-700 capitalize">{usuarioActual}</p>
                                     </div>
-                                    <button
-                                        onClick={imprimirReporte}
-                                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-md"
-                                    >
-                                        <Icons.Printer />
-                                        Imprimir
-                                    </button>
-                                    <button
-                                        onClick={cerrarSesion}
-                                        className="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-md"
-                                        title="Cerrar sesión"
-                                    >
-                                        <Icons.LogOut />
-                                    </button>
+                                    <button onClick={imprimirReporte} className="no-print bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-md"><Printer /> Imprimir / PDF</button>
+                                    <button onClick={cerrarSesion} className="no-print bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-md" title="Cerrar sesión"><LogOut /></button>
                                 </div>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                            <div className="bg-white rounded-xl shadow-md p-6">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <p className="text-sm text-gray-600 mb-1">Deuda Total</p>
-                                        <p className="text-2xl font-bold text-red-600">S/. {calcularTotalDeuda()}</p>
-                                    </div>
-                                    <Icons.TrendingDown />
-                                </div>
-                            </div>
-
-                            <div className="bg-white rounded-xl shadow-md p-6">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <p className="text-sm text-gray-600 mb-1">Pago Mensual</p>
-                                        <p className="text-2xl font-bold text-blue-600">S/. {calcularPagoMensual()}</p>
-                                    </div>
-                                    <Icons.Calendar />
-                                </div>
-                            </div>
-
-                            <div className="bg-white rounded-xl shadow-md p-6">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <p className="text-sm text-gray-600 mb-1">Cuentas Activas</p>
-                                        <p className="text-2xl font-bold text-green-600">
-                                            {cuentas.filter(c => c.cuotasPagadas < c.cuotasTotales).length}
-                                        </p>
-                                    </div>
-                                    <Icons.DollarSign />
-                                </div>
-                            </div>
+                            <div className="bg-white rounded-xl shadow-md p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-gray-600 mb-1">Deuda Total</p><p className="text-2xl font-bold text-red-600">S/. {calcularTotalDeuda()}</p></div><TrendingDown /></div></div>
+                            <div className="bg-white rounded-xl shadow-md p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-gray-600 mb-1">Pago Mensual</p><p className="text-2xl font-bold text-blue-600">S/. {calcularPagoMensual()}</p></div><Calendar /></div></div>
+                            <div className="bg-white rounded-xl shadow-md p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-gray-600 mb-1">Cuentas Activas</p><p className="text-2xl font-bold text-green-600">{cuentas.filter(c => c.cuotasPagadas < c.cuotasTotales).length}</p></div><DollarSign /></div></div>
                         </div>
 
                         <div className="bg-gradient-to-r from-green-50 to-emerald-100 rounded-xl shadow-md p-4 mb-6 border-2 border-green-200">
                             <div className="flex items-center justify-between flex-wrap gap-4">
-                                <div>
-                                    <h3 className="font-bold text-gray-800 mb-1">💱 Tipo de Cambio Hoy</h3>
-                                    <p className="text-xs text-gray-600">Fuente: SUNAT - {tipoCambio.fecha}</p>
-                                </div>
-                                <div className="flex gap-6">
-                                    <div className="text-center">
-                                        <p className="text-xs text-gray-600">Compra</p>
-                                        <p className="text-lg font-bold text-green-700">S/. {tipoCambio.compra.toFixed(3)}</p>
-                                    </div>
-                                    <div className="text-center">
-                                        <p className="text-xs text-gray-600">Venta</p>
-                                        <p className="text-lg font-bold text-blue-700">S/. {tipoCambio.venta.toFixed(3)}</p>
-                                    </div>
-                                </div>
-                                <button
-                                    onClick={obtenerTipoCambio}
-                                    disabled={cargandoTC}
-                                    className="bg-white hover:bg-gray-50 text-gray-700 px-3 py-2 rounded-lg text-sm font-medium transition-colors border border-gray-300"
-                                >
-                                    {cargandoTC ? '⟳' : '↻'} Actualizar
-                                </button>
+                                <div><h3 className="font-bold text-gray-800 mb-1">💱 Tipo de Cambio Hoy</h3><p className="text-xs text-gray-600">Fuente: SUNAT - {tipoCambio.fecha}</p></div>
+                                <div className="flex gap-6"><div className="text-center"><p className="text-xs text-gray-600">Compra</p><p className="text-lg font-bold text-green-700">S/. {tipoCambio.compra.toFixed(3)}</p></div><div className="text-center"><p className="text-xs text-gray-600">Venta</p><p className="text-lg font-bold text-blue-700">S/. {tipoCambio.venta.toFixed(3)}</p></div></div>
+                                <button onClick={obtenerTipoCambio} disabled={cargandoTC} className="no-print bg-white hover:bg-gray-50 text-gray-700 px-3 py-2 rounded-lg text-sm font-medium transition-colors border border-gray-300">{cargandoTC ? '⟳' : '↻'} Actualizar</button>
                             </div>
                         </div>
 
-                        {cuentas.length === 0 ? (
-                            <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
-                                <Icons.DollarSign />
-                                <p className="text-gray-500 text-lg mt-4">No tienes cuentas registradas</p>
-                                <p className="text-gray-400 text-sm mt-2">Comienza agregando tu primera cuenta</p>
-                                <button
-                                    onClick={() => setMostrarFormulario(true)}
-                                    className="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg flex items-center gap-2 transition-colors shadow-md mx-auto"
-                                >
-                                    <Icons.Plus />
-                                    Nueva Cuenta
-                                </button>
-                            </div>
-                        ) : (
-                            <div className="text-center mb-6">
-                                <p className="text-gray-600">Sistema funcionando correctamente ✅</p>
-                                <p className="text-sm text-gray-500 mt-2">Tienes {cuentas.length} cuenta(s) registrada(s)</p>
+                        <div className="mb-6 no-print">
+                            <button onClick={() => setMostrarFormulario(!mostrarFormulario)} className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg flex items-center gap-2 transition-colors shadow-md"><Plus /> Nueva Cuenta</button>
+                        </div>
+
+                        {mostrarFormulario && (
+                            <div className="bg-white rounded-2xl shadow-lg p-6 mb-6 no-print">
+                                <h2 className="text-xl font-bold text-gray-800 mb-4">{editandoId ? 'Editar Cuenta' : 'Agregar Nueva Cuenta'}</h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Banco *</label><select value={nuevaCuenta.banco} onChange={(e) => setNuevaCuenta({...nuevaCuenta, banco: e.target.value})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"><option value="">Selecciona un banco</option>{bancos.map(banco => <option key={banco} value={banco}>{banco}</option>)}</select></div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Nombre del Producto *</label><input type="text" value={nuevaCuenta.nombre} onChange={(e) => setNuevaCuenta({...nuevaCuenta, nombre: e.target.value})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Ej: Olla a presión" /></div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Dueño de la Deuda *</label><select value={nuevaCuenta.dueno} onChange={(e) => setNuevaCuenta({...nuevaCuenta, dueno: e.target.value})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"><option value="">Selecciona una persona</option>{personas.map(persona => <option key={persona} value={persona}>{persona}</option>)}</select></div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Descripción</label><input type="text" value={nuevaCuenta.descripcion} onChange={(e) => setNuevaCuenta({...nuevaCuenta, descripcion: e.target.value})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Ej: Para uso personal" /></div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Moneda *</label><select value={nuevaCuenta.moneda} onChange={(e) => setNuevaCuenta({...nuevaCuenta, moneda: e.target.value})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"><option value="PEN">Soles (S/.)</option><option value="USD">Dólares ($)</option></select></div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Monto Total *</label><input type="number" step="0.01" value={nuevaCuenta.montoTotal} onChange={(e) => setNuevaCuenta({...nuevaCuenta, montoTotal: e.target.value})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder={nuevaCuenta.moneda === 'USD' ? '150.00' : '579.00'} />{nuevaCuenta.moneda === 'USD' && nuevaCuenta.montoTotal && <p className="text-xs text-gray-500 mt-1">≈ S/. {(parseFloat(nuevaCuenta.montoTotal) * tipoCambio.venta).toFixed(2)} (TC: {tipoCambio.venta.toFixed(3)})</p>}</div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Número de Cuotas Totales *</label><input type="number" value={nuevaCuenta.cuotasTotales} onChange={(e) => setNuevaCuenta({...nuevaCuenta, cuotasTotales: e.target.value})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="6" /></div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Cuotas Ya Pagadas</label><input type="number" value={nuevaCuenta.cuotasPagadas} onChange={(e) => setNuevaCuenta({...nuevaCuenta, cuotasPagadas: parseInt(e.target.value) || 0})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="0" /></div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Tasa de Interés Anual (%)</label><input type="number" step="0.01" value={nuevaCuenta.tasaInteres} onChange={(e) => setNuevaCuenta({...nuevaCuenta, tasaInteres: e.target.value})} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="0.00" /></div>
+                                    <div><label className="block text-sm font-medium text-gray-700 mb-2">Monto por Cuota (calculado)</label><input type="text" value={nuevaCuenta.moneda === 'USD' ? `$${calcularMontoCuota()}` : `S/. ${calcularMontoCuota()}`} disabled className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-700" />{nuevaCuenta.moneda === 'USD' && calcularMontoCuota() > 0 && <p className="text-xs text-gray-500 mt-1">≈ S/. {(parseFloat(calcularMontoCuota()) * tipoCambio.venta).toFixed(2)} por cuota</p>}</div>
+                                </div>
+                                <div className="flex gap-3 mt-6">
+                                    <button onClick={agregarCuenta} className="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg transition-colors">{editandoId ? 'Guardar Cambios' : 'Guardar Cuenta'}</button>
+                                    <button onClick={cancelarEdicion} className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold px-6 py-2 rounded-lg transition-colors">Cancelar</button>
+                                </div>
                             </div>
                         )}
+    <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                            <div className="flex justify-between items-center mb-4">
+                                <h2 className="text-xl font-bold text-gray-800">Resumen por Banco</h2>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                {bancos.map(banco => {
+                                    const resumen = calcularPorBanco()[banco];
+                                    return (
+                                        <div key={banco} className="border-2 border-gray-200 rounded-xl p-4">
+                                            <h3 className="font-bold text-gray-700 mb-3">{banco}</h3>
+                                            <div className="space-y-2">
+                                                <div className="flex justify-between text-sm"><span className="text-gray-600">Cuentas activas:</span><span className="font-semibold">{resumen.cuentasActivas}</span></div>
+                                                <div className="flex justify-between text-sm"><span className="text-gray-600">Pago mensual:</span><span className="font-semibold text-blue-600">S/. {resumen.pagoMensual.toFixed(2)}</span></div>
+                                                <div className="flex justify-between text-sm"><span className="text-gray-600">Deuda total:</span><span className="font-semibold text-red-600">S/. {resumen.deudaTotal.toFixed(2)}</span></div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                            <div className="mt-6 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl p-4 border-2 border-indigo-200">
+                                <div className="flex justify-between items-center"><span className="text-lg font-bold text-gray-800">PAGO GLOBAL DEL MES:</span><span className="text-2xl font-bold text-indigo-600">S/. {calcularPagoMensual()}</span></div>
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                            <div className="flex justify-between items-center mb-4">
+                                <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2"><Users /> Resumen por Persona</h2>
+                                <button onClick={() => setMostrarAgregarPersona(!mostrarAgregarPersona)} className="no-print bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors"><UserPlus /> Agregar Persona</button>
+                            </div>
+                            {mostrarAgregarPersona && (
+                                <div className="mb-4 p-4 bg-gray-50 rounded-lg no-print">
+                                    <div className="flex gap-2">
+                                        <input type="text" value={nuevaPersona} onChange={(e) => setNuevaPersona(e.target.value)} placeholder="Nombre completo" className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" onKeyPress={(e) => e.key === 'Enter' && agregarPersona()} />
+                                        <button onClick={agregarPersona} className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium">Agregar</button>
+                                        <button onClick={() => { setMostrarAgregarPersona(false); setNuevaPersona(''); }} className="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded-lg font-medium">Cancelar</button>
+                                    </div>
+                                </div>
+                            )}
+                            <div className="space-y-4">
+                                {personas.map(persona => {
+                                    const resumen = calcularPorPersona()[persona];
+                                    return (
+                                        <div key={persona} className="border-2 border-gray-200 rounded-xl p-5">
+                                            <div className="flex justify-between items-start mb-3">
+                                                <h3 className="font-bold text-lg text-gray-800">{persona}</h3>
+                                                <button onClick={() => eliminarPersona(persona)} className="no-print text-red-500 hover:text-red-700 transition-colors" title="Eliminar persona"><X /></button>
+                                            </div>
+                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                                                <div className="bg-blue-50 rounded-lg p-3"><p className="text-xs text-gray-600 mb-1">Cuentas activas</p><p className="text-xl font-bold text-blue-700">{resumen.cuentasActivas}</p></div>
+                                                <div className="bg-green-50 rounded-lg p-3"><p className="text-xs text-gray-600 mb-1">Pago mensual total</p><p className="text-xl font-bold text-green-700">S/. {resumen.pagoMensual.toFixed(2)}</p></div>
+                                                <div className="bg-red-50 rounded-lg p-3"><p className="text-xs text-gray-600 mb-1">Deuda total</p><p className="text-xl font-bold text-red-700">S/. {resumen.deudaTotal.toFixed(2)}</p></div>
+                                            </div>
+                                            <div className="border-t pt-3">
+                                                <p className="text-sm font-semibold text-gray-700 mb-2">Desglose por banco:</p>
+                                                <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                                                    {bancos.map(banco => {
+                                                        const bancoDatos = resumen.bancos[banco];
+                                                        if (bancoDatos.pagoMensual === 0 && bancoDatos.deudaTotal === 0) return null;
+                                                        return (
+                                                            <div key={banco} className="bg-gray-50 rounded p-2">
+                                                                <p className="text-xs font-medium text-gray-700">{banco}</p>
+                                                                <p className="text-sm text-gray-600">Mensual: <span className="font-semibold text-blue-600">S/. {bancoDatos.pagoMensual.toFixed(2)}</span></p>
+                                                                <p className="text-sm text-gray-600">Deuda: <span className="font-semibold text-red-600">S/. {bancoDatos.deudaTotal.toFixed(2)}</span></p>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="space-y-4">
+                            {cuentas.length === 0 ? (
+                                <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
+                                    <DollarSign />
+                                    <p className="text-gray-500 text-lg mt-4">No tienes cuentas registradas</p>
+                                    <p className="text-gray-400 text-sm mt-2">Haz clic en "Nueva Cuenta" para comenzar</p>
+                                </div>
+                            ) : (
+                                cuentas.map(cuenta => {
+                                    const progreso = (cuenta.cuotasPagadas / cuenta.cuotasTotales) * 100;
+                                    const estaCompleta = cuenta.cuotasPagadas >= cuenta.cuotasTotales;
+                                    return (
+                                        <div key={cuenta.id} className={`bg-white rounded-xl shadow-md p-6 ${estaCompleta ? 'opacity-60' : ''}`}>
+                                            <div className="flex justify-between items-start mb-4">
+                                                <div className="flex-1">
+                                                    <div className="flex items-center gap-2 mb-1 flex-wrap">
+                                                        <span className="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-full">{cuenta.banco}</span>
+                                                        <span className={`inline-block px-3 py-1 text-xs font-semibold rounded-full ${cuenta.moneda === 'USD' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>{cuenta.moneda === 'USD' ? 'USD 💵' : 'PEN 🇵🇪'}</span>
+                                                        {cuenta.dueno && <span className="inline-block px-3 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">👤 {cuenta.dueno}</span>}
+                                                    </div>
+                                                    <h3 className="text-lg font-bold text-gray-800">{cuenta.nombre}</h3>
+                                                    {cuenta.descripcion && <p className="text-sm text-gray-600">{cuenta.descripcion}</p>}
+                                                    {cuenta.moneda === 'USD' && cuenta.tipoCambioRegistro && (
+                                                        <p className="text-xs text-gray-500 mt-1">
+                                                            TC registro: S/. {cuenta.tipoCambioRegistro.toFixed(3)} | Actual: S/. {tipoCambio.venta.toFixed(3)}
+                                                            {tipoCambio.venta > cuenta.tipoCambioRegistro ? ' 📈 (+' + ((tipoCambio.venta - cuenta.tipoCambioRegistro) / cuenta.tipoCambioRegistro * 100).toFixed(2) + '%)' : ' 📉 (' + ((tipoCambio.venta - cuenta.tipoCambioRegistro) / cuenta.tipoCambioRegistro * 100).toFixed(2) + '%)'}
+                                                        </p>
+                                                    )}
+                                                </div>
+                                                <div className="flex gap-2">
+                                                    <button onClick={() => editarCuenta(cuenta)} className="no-print text-blue-500 hover:text-blue-700 p-2 transition-colors" title="Editar cuenta"><Edit2 /></button>
+                                                    <button onClick={() => eliminarCuenta(cuenta.id)} className="no-print text-red-500 hover:text-red-700 p-2 transition-colors" title="Eliminar cuenta"><Trash2 /></button>
+                                                </div>
+                                            </div>
+                                            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+                                                <div><p className="text-xs text-gray-500">Monto Total</p><p className="text-sm font-semibold">{formatearMoneda(cuenta.montoTotal, cuenta.moneda)}</p>{cuenta.moneda === 'USD' && <p className="text-xs text-gray-400">≈ S/. {convertirMoneda(cuenta.montoTotal, cuenta.moneda).toFixed(2)}</p>}</div>
+                                                <div><p className="text-xs text-gray-500">Por Cuota</p><p className="text-sm font-semibold">{formatearMoneda(cuenta.montoCuota, cuenta.moneda)}</p>{cuenta.moneda === 'USD' && <p className="text-xs text-gray-400">≈ S/. {convertirMoneda(cuenta.montoCuota, cuenta.moneda).toFixed(2)}</p>}</div>
+                                                <div><p className="text-xs text-gray-500">Pagadas</p><p className="text-sm font-semibold text-green-600">{cuenta.cuotasPagadas}</p></div>
+                                                <div><p className="text-xs text-gray-500">Por Pagar</p><p className="text-sm font-semibold text-orange-600">{cuenta.cuotasTotales - cuenta.cuotasPagadas}</p></div>
+                                                <div><p className="text-xs text-gray-500">Restante</p><p className="text-sm font-semibold text-red-600">{formatearMoneda(parseFloat(calcularRestante(cuenta)), cuenta.moneda)}</p>{cuenta.moneda === 'USD' && <p className="text-xs text-gray-400">≈ S/. {convertirMoneda(parseFloat(calcularRestante(cuenta)), cuenta.moneda).toFixed(2)}</p>}</div>
+                                            </div>
+                                            <div className="mb-4">
+                                                <div className="flex justify-between text-xs text-gray-600 mb-1"><span>Progreso</span><span>{progreso.toFixed(0)}%</span></div>
+                                                <div className="w-full bg-gray-200 rounded-full h-3"><div className={`h-3 rounded-full transition-all ${estaCompleta ? 'bg-green-500' : 'bg-blue-500'}`} style={{ width: `${progreso}%` }}></div></div>
+                                            </div>
+                                            {!estaCompleta && <button onClick={() => registrarPago(cuenta.id)} className="no-print bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg transition-colors w-full md:w-auto">Registrar Pago</button>}
+                                            {estaCompleta && <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-center"><p className="text-green-700 font-semibold">✓ Cuenta Cancelada</p></div>}
+                                        </div>
+                                    );
+                                })
+                            )}
+                        </div>
                     </div>
                 </div>
             );
