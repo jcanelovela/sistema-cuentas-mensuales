@@ -56,7 +56,18 @@
             const usuariosAutorizados = { 'jesus': 'canelo2025', 'karold': 'lima2025', 'cesar': 'zavala2025' };
 
             useEffect(() => { verificarSesion(); }, []);
-            useEffect(() => { if (autenticado) { cargarCuentas(); cargarPersonas(); cargarMesActual(); cargarHistorial(); obtenerTipoCambio(); } }, [autenticado]);
+            useEffect(() => { 
+                if (autenticado) { 
+                    // Primero migrar, luego cargar
+                    migrarDatosAStorage().then(() => {
+                        cargarCuentas(); 
+                        cargarPersonas(); 
+                        cargarMesActual(); 
+                        cargarHistorial(); 
+                    });
+                    obtenerTipoCambio();
+                } 
+            }, [autenticado]);
 
             const verificarSesion = () => {
                 try {
@@ -76,46 +87,137 @@
 
             const cerrarSesion = () => { setAutenticado(false); setUsuarioActual(''); sessionStorage.removeItem('sesion-sistema-cuentas'); };
             
+            // Verificar si window.storage está disponible
+            const storageDisponible = () => typeof window !== 'undefined' && window.storage;
+            
             const cargarCuentas = async () => { 
-                try { 
-                    const resultado = await window.storage.get('cuentas-mensuales', true); 
-                    if (resultado?.value) setCuentas(JSON.parse(resultado.value)); 
-                } catch (error) { console.log('Primera vez cargando cuentas'); } 
+                try {
+                    if (storageDisponible()) {
+                        const resultado = await window.storage.get('cuentas-mensuales', true); 
+                        if (resultado?.value) setCuentas(JSON.parse(resultado.value));
+                    } else {
+                        const resultado = localStorage.getItem('cuentas-mensuales');
+                        if (resultado) setCuentas(JSON.parse(resultado));
+                    }
+                } catch (error) { console.log('Primera vez cargando cuentas:', error); } 
             };
             
             const guardarCuentas = async (nuevasCuentas) => { 
-                try { 
-                    await window.storage.set('cuentas-mensuales', JSON.stringify(nuevasCuentas), true); 
-                    setCuentas(nuevasCuentas); 
-                } catch (error) { console.error('Error:', error); } 
+                try {
+                    if (storageDisponible()) {
+                        await window.storage.set('cuentas-mensuales', JSON.stringify(nuevasCuentas), true);
+                    } else {
+                        localStorage.setItem('cuentas-mensuales', JSON.stringify(nuevasCuentas));
+                    }
+                    setCuentas(nuevasCuentas);
+                } catch (error) { console.error('Error guardando cuentas:', error); } 
             };
             
             const cargarPersonas = async () => { 
-                try { 
-                    const resultado = await window.storage.get('personas-sistema', true); 
-                    if (resultado?.value) setPersonas(JSON.parse(resultado.value)); 
+                try {
+                    if (storageDisponible()) {
+                        const resultado = await window.storage.get('personas-sistema', true); 
+                        if (resultado?.value) setPersonas(JSON.parse(resultado.value));
+                    } else {
+                        const resultado = localStorage.getItem('personas-sistema');
+                        if (resultado) setPersonas(JSON.parse(resultado));
+                    }
                 } catch (error) { console.log('Personas por defecto'); } 
             };
             
             const guardarPersonas = async (nuevasPersonas) => { 
-                try { 
-                    await window.storage.set('personas-sistema', JSON.stringify(nuevasPersonas), true); 
-                    setPersonas(nuevasPersonas); 
-                } catch (error) { console.error('Error:', error); } 
+                try {
+                    if (storageDisponible()) {
+                        await window.storage.set('personas-sistema', JSON.stringify(nuevasPersonas), true);
+                    } else {
+                        localStorage.setItem('personas-sistema', JSON.stringify(nuevasPersonas));
+                    }
+                    setPersonas(nuevasPersonas);
+                } catch (error) { console.error('Error guardando personas:', error); } 
             };
 
             const cargarMesActual = async () => {
                 try {
-                    const resultado = await window.storage.get('mes-actual-sistema', true);
-                    if (resultado?.value) setMesActual(resultado.value);
+                    if (storageDisponible()) {
+                        const resultado = await window.storage.get('mes-actual-sistema', true);
+                        if (resultado?.value) setMesActual(resultado.value);
+                    } else {
+                        const resultado = localStorage.getItem('mes-actual-sistema');
+                        if (resultado) setMesActual(resultado);
+                    }
                 } catch (error) { console.log('Mes actual por defecto'); }
             };
 
             const cargarHistorial = async () => {
                 try {
-                    const resultado = await window.storage.get('historial-meses', true);
-                    if (resultado?.value) setHistorialMeses(JSON.parse(resultado.value));
+                    if (storageDisponible()) {
+                        const resultado = await window.storage.get('historial-meses', true);
+                        if (resultado?.value) setHistorialMeses(JSON.parse(resultado.value));
+                    } else {
+                        const resultado = localStorage.getItem('historial-meses');
+                        if (resultado) setHistorialMeses(JSON.parse(resultado));
+                    }
                 } catch (error) { console.log('Sin historial'); }
+            };
+
+            // FUNCIÓN DE MIGRACIÓN - Solo si window.storage está disponible
+            const migrarDatosAStorage = async () => {
+                if (!storageDisponible()) {
+                    console.log('window.storage no disponible, usando localStorage');
+                    return;
+                }
+                
+                try {
+                    // Migrar cuentas
+                    const cuentasLocal = localStorage.getItem('cuentas-mensuales');
+                    if (cuentasLocal) {
+                        try {
+                            const cuentasExistentes = await window.storage.get('cuentas-mensuales', true);
+                            if (!cuentasExistentes) {
+                                await window.storage.set('cuentas-mensuales', cuentasLocal, true);
+                                console.log('✅ Cuentas migradas a storage compartido');
+                            }
+                        } catch (e) { console.log('No se pudo migrar cuentas'); }
+                    }
+
+                    // Migrar personas
+                    const personasLocal = localStorage.getItem('personas-sistema');
+                    if (personasLocal) {
+                        try {
+                            const personasExistentes = await window.storage.get('personas-sistema', true);
+                            if (!personasExistentes) {
+                                await window.storage.set('personas-sistema', personasLocal, true);
+                                console.log('✅ Personas migradas a storage compartido');
+                            }
+                        } catch (e) { console.log('No se pudo migrar personas'); }
+                    }
+
+                    // Migrar mes actual
+                    const mesLocal = localStorage.getItem('mes-actual-sistema');
+                    if (mesLocal) {
+                        try {
+                            const mesExistente = await window.storage.get('mes-actual-sistema', true);
+                            if (!mesExistente) {
+                                await window.storage.set('mes-actual-sistema', mesLocal, true);
+                                console.log('✅ Mes actual migrado a storage compartido');
+                            }
+                        } catch (e) { console.log('No se pudo migrar mes'); }
+                    }
+
+                    // Migrar historial
+                    const historialLocal = localStorage.getItem('historial-meses');
+                    if (historialLocal) {
+                        try {
+                            const historialExistente = await window.storage.get('historial-meses', true);
+                            if (!historialExistente) {
+                                await window.storage.set('historial-meses', historialLocal, true);
+                                console.log('✅ Historial migrado a storage compartido');
+                            }
+                        } catch (e) { console.log('No se pudo migrar historial'); }
+                    }
+                } catch (error) {
+                    console.log('Error en migración:', error);
+                }
             };
 
             const agregarPersona = async () => {
@@ -137,66 +239,6 @@ const obtenerTipoCambio = async () => {
                 } catch (error) { setTipoCambio({ compra: 3.75, venta: 3.78, fecha: new Date().toLocaleDateString('es-PE') }); }
                 finally { setCargandoTC(false); }
             };
-
-            // FUNCIÓN DE MIGRACIÓN - NO BORRAR
-            const migrarDatosAStorage = async () => {
-                try {
-                    // Migrar cuentas
-                    const cuentasLocal = localStorage.getItem('cuentas-mensuales');
-                    if (cuentasLocal) {
-                        const cuentasExistentes = await window.storage.get('cuentas-mensuales', true);
-                        if (!cuentasExistentes) {
-                            await window.storage.set('cuentas-mensuales', cuentasLocal, true);
-                            console.log('✅ Cuentas migradas');
-                        }
-                    }
-
-                    // Migrar personas
-                    const personasLocal = localStorage.getItem('personas-sistema');
-                    if (personasLocal) {
-                        const personasExistentes = await window.storage.get('personas-sistema', true);
-                        if (!personasExistentes) {
-                            await window.storage.set('personas-sistema', personasLocal, true);
-                            console.log('✅ Personas migradas');
-                        }
-                    }
-
-                    // Migrar mes actual
-                    const mesLocal = localStorage.getItem('mes-actual-sistema');
-                    if (mesLocal) {
-                        const mesExistente = await window.storage.get('mes-actual-sistema', true);
-                        if (!mesExistente) {
-                            await window.storage.set('mes-actual-sistema', mesLocal, true);
-                            console.log('✅ Mes actual migrado');
-                        }
-                    }
-
-                    // Migrar historial
-                    const historialLocal = localStorage.getItem('historial-meses');
-                    if (historialLocal) {
-                        const historialExistente = await window.storage.get('historial-meses', true);
-                        if (!historialExistente) {
-                            await window.storage.set('historial-meses', historialLocal, true);
-                            console.log('✅ Historial migrado');
-                        }
-                    }
-                } catch (error) {
-                    console.log('Error en migración:', error);
-                }
-            };
-
-            // Ejecutar migración al autenticarse
-            useEffect(() => { 
-                if (autenticado) { 
-                    migrarDatosAStorage().then(() => {
-                        cargarCuentas(); 
-                        cargarPersonas(); 
-                        cargarMesActual(); 
-                        cargarHistorial(); 
-                        obtenerTipoCambio();
-                    });
-                } 
-            }, [autenticado]);
 
             const convertirMoneda = (monto, moneda) => moneda === 'USD' ? monto * tipoCambio.venta : monto;
             const formatearMoneda = (monto, moneda) => moneda === 'USD' ? `$${monto.toFixed(2)}` : `S/. ${monto.toFixed(2)}`;
@@ -292,20 +334,35 @@ const obtenerTipoCambio = async () => {
                 };
                 
                 const nuevoHistorial = [...historialMeses, resumenMes];
-                await window.storage.set('historial-meses', JSON.stringify(nuevoHistorial), true);
-                setHistorialMeses(nuevoHistorial);
+                
+                try {
+                    if (storageDisponible()) {
+                        await window.storage.set('historial-meses', JSON.stringify(nuevoHistorial), true);
+                    } else {
+                        localStorage.setItem('historial-meses', JSON.stringify(nuevoHistorial));
+                    }
+                    setHistorialMeses(nuevoHistorial);
+                } catch (error) { console.error('Error guardando historial'); }
                 
                 const fechaNueva = new Date();
                 fechaNueva.setMonth(fechaNueva.getMonth() + 1);
                 const nuevoMes = fechaNueva.toLocaleDateString('es-PE', { year: 'numeric', month: 'long' });
-                await window.storage.set('mes-actual-sistema', nuevoMes, true);
-                setMesActual(nuevoMes);
+                
+                try {
+                    if (storageDisponible()) {
+                        await window.storage.set('mes-actual-sistema', nuevoMes, true);
+                    } else {
+                        localStorage.setItem('mes-actual-sistema', nuevoMes);
+                    }
+                    setMesActual(nuevoMes);
+                } catch (error) { console.error('Error actualizando mes'); }
                 
                 alert(`✅ Mes cerrado exitosamente.\n\nAhora estás en: ${nuevoMes}`);
             };
 
             const imprimirReporte = () => window.print();
-if (!autenticado) {
+
+            if (!autenticado) {
                 return (
                     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
                         <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
@@ -402,8 +459,7 @@ if (!autenticado) {
                         <div className="mb-6 no-print">
                             <button onClick={() => setMostrarFormulario(!mostrarFormulario)} className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg flex items-center gap-2 transition-colors shadow-md"><Plus /> Nueva Cuenta</button>
                         </div>
-
-                        {mostrarFormulario && (
+{mostrarFormulario && (
                             <div className="bg-white rounded-2xl shadow-lg p-6 mb-6 no-print">
                                 <h2 className="text-xl font-bold text-gray-800 mb-4">{editandoId ? 'Editar Cuenta' : 'Agregar Nueva Cuenta'}</h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
